@@ -1,0 +1,11 @@
+# Default to LF line endings, safe for Cygwin + Linux
+* text eol=lf
+
+# Explicitly mark known binary types
+*.dll binary
+*.exe binary
+*.jpg binary
+*.png binary
+*.xlsx binary
+*.xlw binary
+*.zip binary
