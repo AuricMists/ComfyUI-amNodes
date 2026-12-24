@@ -21,11 +21,11 @@ are the names shown in the ComfyUI node menu.
 
 | Node identifier | Display name | Purpose |
 | --- | --- | --- |
-| `amLoadCheckpoint` | AM Load Checkpoint | Load a checkpoint as MODEL, CLIP, and VAE outputs |
-| `amLoadDiffusionModel` | AM Load Diffusion Model | Load a diffusion model with an optional fp8 weight dtype |
-| `amCustomIndexController` | AM Custom Index Controller | Increment, reset, step, and optionally wrap an integer index |
+| `amLoadCheckpoint` | AM Load Checkpoint | Experimental: Load a checkpoint as MODEL, CLIP, and VAE outputs |
+| `amLoadDiffusionModel` | AM Load Diffusion Model | Experimental: Load a diffusion model with an optional fp8 weight dtype |
+| `amCustomIndexController` | AM Custom Index Controller | Experimental: Increment, reset, step, and optionally wrap an integer index |
 | `amGetCurrentDateTime` | AM Current Date & Time | Generate a timestamp in a selected format |
-| `amStringMemory` | AM String Memory | Remember and return a string between executions |
+| `amStringMemory` | AM String Memory | Experimental: Remember and return a string between executions |
 | `amStripExtension` | AM Strip Extension | Remove a filename extension |
 | `amLogMessage` | AM Log Message | Print text with a timestamp and pass an arbitrary value through |
 | `amLogFinalPromptWithFilename` | AM Log Final Prompt with Filename | Print or append a prompt and identifier to a log file |
@@ -44,9 +44,13 @@ are the names shown in the ComfyUI node menu.
 
 ### Logging nodes
 
-`amLogFinalPromptWithFilename` writes JSON entries when `log_enabled` is true.
-The default directory is `./logs` and the default filename is
-`comfyui_prompts.log`; a missing extension is added as `.log`.
+`amLogMessage` prints a timestamp followed by the message text to the console.
+Useful for marking events triggered in your workflow.
+
+`amLogFinalPromptWithFilename` writes a timestamp then an identifier (typically
+the filename) and the prompt to the log file when `log_enabled` is true and/or
+prints it when `print_enabled` is true. The default directory is `./logs` and the
+default filename is `comfyui_prompts.log`; a missing extension is added as `.log`.
 
 `amLogWorkflowConfig` writes workflow data when `log_enabled` is true and/or
 prints it when `print_enabled` is true. By default, `include_filter` is `.*` and
@@ -65,3 +69,5 @@ The node implementations and mappings are in `AM_custom_nodes.py`.
 `__init__.py` exports `NODE_CLASS_MAPPINGS` and declares `WEB_DIRECTORY` for the
 `js/` browser extension. Add or rename a node consistently in both the class
 mapping and display-name mapping, and restart ComfyUI before testing it.
+
+Any undocumented or experimental nodes are likely to be removed in the future.
