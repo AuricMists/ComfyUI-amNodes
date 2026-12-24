@@ -4,6 +4,8 @@ import folder_paths
 import re
 from typing import Dict
 import comfy.model_management as mm
+import comfy.sd
+import torch
 from datetime import datetime
 from nodes import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS
 
