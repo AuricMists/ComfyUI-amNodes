@@ -1,95 +1,67 @@
-Some useful nodes for ComfyUI
+# AM Custom Nodes for ComfyUI
 
-"amCheckpointLoaderSimple":     "AM Load Checkpoint",
+This extension adds loader, text, file, routing, and numeric utility nodes to ComfyUI.
 
-	experimental loader under dedvelopment
+## Installation
 
-"amUNETLoader":                 "AM Load Diffusion Model",
-	
-	experimental loader under dedvelopment
+Clone or copy this repository into ComfyUI's `custom_nodes` directory:
 
-"amCustomIndexController":      "AM Custom Index Controller",
-	
-	experimental controller under dedvelopment
+```bash
+cd /path/to/ComfyUI/custom_nodes
+git clone https://github.com/AuricMists/ComfyUI-amNodes.git
+```
 
-"amGetCurrentDateTime":         "AM Current Date & Time",
-	
-	Filename generation helper
+Restart ComfyUI after installing or updating the nodes. The extension registers its
+nodes from `AM_custom_nodes.py` and the browser extension from `js/am_string_memory.js`.
 
-"amStringMemory":               "AM String Memory",
-	
-	Under development
+## Nodes
 
-"amStripExtension":             "AM Strip Extension",
-	
-	Strips the filename extension off a filename.
+Use the node identifiers shown below in workflows and API payloads. Display names
+are the names shown in the ComfyUI node menu.
 
-"amLogMessage":                 "AM Log Message",
-	
-	Log a message to the console/log file.
+| Node identifier | Display name | Purpose |
+| --- | --- | --- |
+| `amLoadCheckpoint` | AM Load Checkpoint | Load a checkpoint as MODEL, CLIP, and VAE outputs |
+| `amLoadDiffusionModel` | AM Load Diffusion Model | Load a diffusion model with an optional fp8 weight dtype |
+| `amCustomIndexController` | AM Custom Index Controller | Increment, reset, step, and optionally wrap an integer index |
+| `amGetCurrentDateTime` | AM Current Date & Time | Generate a timestamp in a selected format |
+| `amStringMemory` | AM String Memory | Remember and return a string between executions |
+| `amStripExtension` | AM Strip Extension | Remove a filename extension |
+| `amLogMessage` | AM Log Message | Print text with a timestamp and pass an arbitrary value through |
+| `amLogFinalPromptWithFilename` | AM Log Final Prompt with Filename | Print or append a prompt and identifier to a log file |
+| `amLogWorkflowConfig` | AM Log Workflow Config | Print or append workflow JSON |
+| `amModelSwitch2` | AM 2 way Model Switch | Route one of two MODEL/CLIP pairs |
+| `amModelSwitch3` | AM 3 way Model Switch | Route one of three MODEL/CLIP pairs |
+| `amLatentSwitch2` | AM 2 way Latent Switch | Route one of two latent inputs |
+| `amLatentSwitch3` | AM 3 way Latent Switch | Route one of three latent inputs |
+| `amImageInputSwitch4` | AM 4-way Image Input Switch | Route one of four image inputs |
+| `amConditioningSwitch2` | AM 2 way Conditioning Switch | Route positive and negative conditioning pairs |
+| `amConditioningSwitch3` | AM 3 way Conditioning Switch | Route positive and negative conditioning pairs |
+| `amImageSwitch` | AM Image Output Switch | Route an image to one of three outputs |
+| `amStringReplace` | AM String Replace | Replace keys in a string using inline JSON or a JSON lookup file |
+| `amBoundedNumber` | AM Bounded Number Node | Clamp a floating-point value to a minimum and maximum |
+| `amBoundedInteger` | AM Bounded Integer Node | Clamp an integer value to a minimum and maximum |
 
-"amLogFinalPromptWithFilename": "AM Log Final Prompt with Filename",
-	
-	Log a prompt and filename to the console/log file.
+### Logging nodes
 
-### Log Workflow Config node
+`amLogFinalPromptWithFilename` writes JSON entries when `log_enabled` is true.
+The default directory is `./logs` and the default filename is
+`comfyui_prompts.log`; a missing extension is added as `.log`.
 
-The node produces JSON output to a file and/or the console.<br>
-Widget values are:
+`amLogWorkflowConfig` writes workflow data when `log_enabled` is true and/or
+prints it when `print_enabled` is true. By default, `include_filter` is `.*` and
+`exclude_filter` is empty, so it includes every node whose title or type matches
+the include expression. The default log directory is ComfyUI's configured output
+directory and the default filename is `comfyui_workflow.log`.
 
-**identifier:**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Some string to identify the workflow configuration - I use the filename of the resultant video.<br>
-**full_workflow:**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; If true - bypass all filtering and produce the whole workflow as a JSON struct.<br>
-**include/exclude_filter:**&nbsp;&nbsp; These filters will include all nodes with a type or title matching 'include_filter' then exclude from this result, any matching 'exclude_filter'.<br>
-**Include:**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; regexp of nodes to included in the output<br>
-**Exclude:**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; regexp of nodes to exclude from the output<br>
-**log_enabled:**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Output the result to the specified log file (.log extension unless full_workflow=true, then .json)<br>
-**print_enabled:**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Output the result to stdout (console).<br>
-**log_dir:**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Defaults to currently defined output dir.<br>
-**log_filename:**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; I use the filename of the resultant video.<br>
+Set `full_workflow` to true to bypass these filters and write the complete
+workflow. Full-workflow output receives a `.json` extension automatically when
+the configured filename has no `.json` extension; filtered output receives
+`.log`.
 
+## Development
 
-"amModelSwitch2":               "AM 2 way Model Switch",
-	
-	Switch routing between 2 models.
-
-"amModelSwitch3":               "AM 3 way Model Switch",
-	
-	Switch routing between 3 models.
-
-"amLatentSwitch2":              "AM 2 way Latent Switch",
-	
-	Switch routing between 2 latent images.
-
-"amLatentSwitch3":              "AM 3 way Latent Switch",
-	
-	Switch routing between 3 latent images.
-
-"amImageInputSwitch4":          "AM 4-way Image Input Switch",
-	
-	Switch routing between 4 images.
-
-"amConditioningSwitch2":        "AM 2 way Conditioning Switch",
-	
-	Switch routing between 2 conditionings.
-
-"amConditioningSwitch3":        "AM 3 way Conditioning Switch",
-	
-	Switch routing between 2 conditionings.
-
-"amImageOutputSwitch":          "AM 3-way Image Output Switch",
-	
-	Switch image to 3 routes.
-
-"amStringReplace":              "AM String Replace",
-	
-	Filename generation
-
-"amBoundedNumber":              "AM Bounded Number Node",
-	
-	Maths - restrict a float to between a min and max value.
-
-"amBoundedInteger":             "AM Bounded Integer Node",
-
-	Maths - restrict an integer to between a min and max value.
-
-vi: sw=4 ts=4 noexpandtab foldmethod=marker
+The node implementations and mappings are in `AM_custom_nodes.py`.
+`__init__.py` exports `NODE_CLASS_MAPPINGS` and declares `WEB_DIRECTORY` for the
+`js/` browser extension. Add or rename a node consistently in both the class
+mapping and display-name mapping, and restart ComfyUI before testing it.
