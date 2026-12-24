@@ -1,7 +1,5 @@
 Some useful nodes for ComfyUI
 
-Class mappings to display names
-
 "amCheckpointLoaderSimple":     "AM Load Checkpoint",
 
 	experimental loader under dedvelopment
@@ -16,7 +14,7 @@ Class mappings to display names
 
 "amGetCurrentDateTime":         "AM Current Date & Time",
 	
-	Filename generation
+	Filename generation helper
 
 "amStringMemory":               "AM String Memory",
 	
@@ -34,9 +32,21 @@ Class mappings to display names
 	
 	Log a prompt and filename to the console/log file.
 
-"amLogWorkflowConfig":          "AM Log Workflow Config",
-	
-	Log a complete or partial workflow to the console/log file/json file.
+### Log Workflow Config node
+
+The node produces JSON output to a file and/or the console.<br>
+Widget values are:
+
+**identifier:**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Some string to identify the workflow configuration - I use the filename of the resultant video.<br>
+**full_workflow:**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; If true - bypass all filtering and produce the whole workflow as a JSON struct.<br>
+**include/exclude_filter:**&nbsp;&nbsp; These filters will include all nodes with a type or title matching 'include_filter' then exclude from this result, any matching 'exclude_filter'.<br>
+**Include:**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; regexp of nodes to included in the output<br>
+**Exclude:**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; regexp of nodes to exclude from the output<br>
+**log_enabled:**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Output the result to the specified log file (.log extension unless full_workflow=true, then .json)<br>
+**print_enabled:**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Output the result to stdout (console).<br>
+**log_dir:**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Defaults to currently defined output dir.<br>
+**log_filename:**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; I use the filename of the resultant video.<br>
+
 
 "amModelSwitch2":               "AM 2 way Model Switch",
 	
